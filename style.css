@@ -363,6 +363,38 @@ dialog .choices { justify-content: center }
   .gallery button:hover { color: var(--ink); background: var(--paper); border-color: var(--paper) }
 }
 
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+  .service {
+    --inset: clamp(10px, 2.4vw - 9px, 24px);
+    border: 1px solid var(--line);
+    background: var(--paper);
+    transition: filter .24s, background-color .24s, border-color .24s;
+  }
+  .service :is(.service-meta, h3, dl) { margin-inline: var(--inset) }
+  .service .service-meta { gap: clamp(5px, 2vw - 10px, 14px) }
+  .service h3 { color: var(--title-color, inherit); transition: color .24s }
+  .service .book-link {
+    padding-inline: var(--inset);
+    color: var(--link-color, var(--wine));
+    background: var(--link-bg, transparent);
+    transition: color .24s, background-color .24s;
+  }
+  .service .book-link::after { display: none }
+  .service .book-link:focus-visible { outline-offset: -5px }
+
+  .cards:has(> .service:hover) > .service:not(:hover),
+  .cards:not(:hover):has(:focus-visible) > .service:not(:focus-within) {
+    filter: brightness(.91);
+  }
+  .service:hover, .cards:not(:hover) > .service:has(:focus-visible) {
+    background: white;
+    border-color: var(--wine);
+    --title-color: var(--wine);
+    --link-bg: var(--wine);
+    --link-color: white;
+  }
+}
+
 @media (min-width: 1151px) and (max-width: 1650px) and (min-aspect-ratio: 5/3) {
   .header-inner { height: 6vw }
   .hero-inner { padding-block: 2.6vw 3.1vw }
